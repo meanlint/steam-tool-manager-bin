@@ -15,17 +15,21 @@ yay -S steam-tool-manager-bin
 
 ## Usage
 
-`pacman` only manages the `stm` binary and shell completions (`bash` / `zsh` / `fish`). Per-user Steam hooks and configuration live in `$HOME`:
+`pacman` only manages the `stm` binary and shell completions (`bash` / `zsh` / `fish`). Built-in binary self-update is disabled via `STM_NO_SELF_UPDATE=1` so updates stay managed by `pacman`. Per-user Steam hooks and configuration live in `$HOME` (run all `stm` commands as your normal user, without `sudo`):
 
-- **Initial setup** (run as normal user, without `sudo`):
+- **Initial setup & updating components after package upgrades**:
   ```bash
   stm system install
   stm system doctor
   ```
-- **After package upgrade** (built-in binary self-update is disabled via `STM_NO_SELF_UPDATE=1`):
+  Creates a rollback snapshot, fetches and deploys the latest AceSLS `SLSsteam.so` / `CloudRedirect` from the manifest, refreshes wrappers/plugins, and preserves your existing `SLSsteam/config.yaml` game list.
+- **Local environment repair (without re-downloading AceSLS `SLSsteam.so`)**:
   ```bash
   stm system update
+  # or
+  stm system doctor --fix
   ```
+  With `STM_NO_SELF_UPDATE=1`, `stm system update` skips binary self-update and only runs local environment repair (permissions, wrappers, embedded plugins/CloudRedirect, and config schema). Use `stm system install` instead when an upstream release updates AceSLS `SLSsteam.so`.
 - **Uninstall & restore stock Steam**:
   ```bash
   stm system purge
