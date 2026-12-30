@@ -1,0 +1,7 @@
+# makepkg build artifacts
+/pkg/
+/src/
+*.pkg.tar
+*.pkg.tar.*
+/stm-*
+!steam-tool-manager-bin.install
